@@ -20,7 +20,8 @@ CI runs `check`, `smoke:consumer` and `e2e` on every PR; `main` publishes the de
 - A bullet under `[Unreleased]` in `CHANGELOG.md`; the release fails when there are none.
 - The matching `docs/` file when a token, component contract or gate changes.
 - Conventional Commits headers (`feat(react)`, `fix(tokens)`, `docs`).
-- A minor release (`X.Y.0`) also needs the manual VoiceOver + NVDA pass over the playground.
+- A minor release (`X.Y.0`) also needs the manual VoiceOver + NVDA pass over the
+  playground; maintainers do it at release time (`release.sh` asks, it cannot check).
 
 ## Settled decisions
 
@@ -29,9 +30,10 @@ a PR. A new token or component needs a real use in at least two consumer apps.
 
 ## Gates
 
-- Three gates (`check-ui-className.mjs`, `check-disabled-title.sh`,
-  `check-nested-scrollers.sh`) plus a per-file ratchet baseline that never rises.
-  A count that falls gets `--update-baseline` in the same PR.
+- Three gates: `check-ui-className.mjs`, `check-disabled-title.sh`,
+  `check-nested-scrollers.sh`. The first also carries a per-file ratchet baseline that
+  never rises; when a count falls, run `node scripts/check-ui-className.mjs
+  --update-baseline` in the same PR.
 - The scripts are vendored into consumers by `scripts/install-gates.sh`. A rule change
   belongs here, never in a copied script.
 - No appearance utilities (`bg-*`, `text-*`, `rounded-*`, `p-*`...) in the `className`
